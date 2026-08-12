@@ -1,136 +1,59 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>数字记忆训练器</title>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#2c7be5">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="记忆训练">
-  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAYAAAB5fY5OAAADGElEQVR4nO3dQW7bQBBF0f//y3edRSBHQxIESIHd1azid5cE0H2kObuZfQfgO/4CwDDBAsMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDBBsMAEwQITBAtMECwwQbDABMECEwQLTBAsMEGwwATBAhMEC0wQLDDhG81/m0vkJKSPAAAAAElFTkSuQmCC">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f5f8ff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 20px;
-    }
-    .container { width: 100%; max-width: 400px; display: flex; flex-direction: column; align-items: center; }
-    .title { font-size: 2.5rem; font-weight: bold; color: #2c7be5; margin-bottom: 10px; }
-    .subtitle { font-size: 1rem; color: #888; margin-bottom: 40px; }
-    .hint-box {
-      width: 100%; padding: 20px; border-radius: 16px; text-align: center;
-      margin-bottom: 20px; font-size: 1.2rem; font-weight: 600; background: #f0f0f0; color: #555;
-      transition: all 0.3s;
-    }
-    .hint-box.high { background: #e8f0fe; color: #2c7be5; }
-    .hint-box.low { background: #fef3e0; color: #e5a100; }
-    .hint-box.correct { background: #d4edda; color: #1e7e34; }
-    .chances { font-size: 1.1rem; color: #555; margin-bottom: 30px; }
-    .input-area { display: flex; width: 100%; gap: 10px; margin-bottom: 30px; }
-    .num-input {
-      flex: 1; border: 2px solid #ddd; border-radius: 16px; padding: 15px 20px;
-      font-size: 1.5rem; text-align: center; background: #fff; outline: none;
-    }
-    .num-input:focus { border-color: #2c7be5; }
-    .guess-btn {
-      width: 100px; background: #2c7be5; color: #fff; border: none;
-      border-radius: 16px; font-size: 1.3rem; font-weight: bold; cursor: pointer;
-    }
-    .guess-btn:disabled { background: #bbb; cursor: not-allowed; }
-    .history { width: 100%; background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 30px; }
-    .history-title { font-size: 1.1rem; font-weight: bold; margin-bottom: 15px; color: #333; }
-    .history-list { max-height: 200px; overflow-y: auto; }
-    .history-item { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #f5f5f5; font-size: 0.95rem; }
-    .round { color: #888; width: 70px; }
-    .num { font-weight: bold; margin-right: 15px; }
-    .result { font-weight: 600; }
-    .result.high { color: #2c7be5; }
-    .result.low { color: #e5a100; }
-    .restart-btn {
-      width: 100%; background: #2c7be5; color: #fff; border: none;
-      border-radius: 50px; font-size: 1.2rem; padding: 15px 0; cursor: pointer;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数字记忆训练器</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f8ff;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
+.box{width:100%;max-width:400px;text-align:center}
+.title{font-size:2.5rem;font-weight:bold;color:#2c7be5;margin-bottom:10px}
+.sub{color:#888;margin-bottom:40px}
+.hint{width:100%;padding:20px;border-radius:16px;text-align:center;margin-bottom:20px;font-size:1.2rem;font-weight:600;background:#f0f0f0;color:#555}
+.hint.high{background:#e8f0fe;color:#2c7be5}
+.hint.low{background:#fef3e0;color:#e5a100}
+.hint.correct{background:#d4edda;color:#1e7e34}
+.chances{font-size:1.1rem;color:#555;margin-bottom:30px}
+.input-area{display:flex;gap:10px;margin-bottom:30px}
+.num-input{flex:1;border:2px solid #ddd;border-radius:16px;padding:15px;font-size:1.5rem;text-align:center;background:#fff}
+.guess-btn{width:100px;background:#2c7be5;color:#fff;border:none;border-radius:16px;font-size:1.3rem;font-weight:bold}
+.guess-btn:disabled{background:#bbb}
+.history{width:100%;background:#fff;border-radius:16px;padding:20px;margin-bottom:30px;display:none}
+.history-title{font-size:1.1rem;font-weight:bold;margin-bottom:15px;color:#333}
+.history-list{max-height:200px;overflow-y:auto}
+.history-item{display:flex;padding:10px 0;border-bottom:1px solid #f5f5f5}
+.round{color:#888;width:70px}
+.num{font-weight:bold;margin-right:15px}
+.result{font-weight:600}
+.result.high{color:#2c7be5}
+.result.low{color:#e5a100}
+.restart-btn{width:100%;background:#2c7be5;color:#fff;border:none;border-radius:50px;font-size:1.2rem;padding:15px;display:none}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="title">🧠 数字记忆训练器</div>
-    <div class="subtitle">锻炼你的数字直觉与逻辑推理</div>
-    <div class="hint-box" id="hintBox">输入数字开始训练</div>
-    <div class="chances" id="chances">剩余尝试次数：7</div>
-    <div class="input-area">
-      <input type="text" inputmode="numeric" class="num-input" id="numInput" placeholder="输入数字" maxlength="3" autofocus>
-      <button class="guess-btn" id="guessBtn">确认</button>
-    </div>
-    <div class="history" id="historyContainer" style="display: none;">
-      <div class="history-title">训练记录</div>
-      <div class="history-list" id="historyList"></div>
-    </div>
-    <button class="restart-btn" id="restartBtn" style="display: none;">开始新训练</button>
-  </div>
-  <script>
-    (function() {
-      let target = 0, chances = 7, history = [], gameOver = false;
-      const hintBox = document.getElementById('hintBox'),
-            chancesEl = document.getElementById('chances'),
-            numInput = document.getElementById('numInput'),
-            guessBtn = document.getElementById('guessBtn'),
-            historyContainer = document.getElementById('historyContainer'),
-            historyList = document.getElementById('historyList'),
-            restartBtn = document.getElementById('restartBtn');
-
-      function startTrain() {
-        target = Math.floor(Math.random() * 100) + 1;
-        chances = 7;
-        history = [];
-        gameOver = false;
-        hintBox.textContent = '输入数字开始训练';
-        hintBox.className = 'hint-box';
-        chancesEl.textContent = `剩余尝试次数：${chances}`;
-        numInput.value = '';
-        numInput.disabled = false;
-        guessBtn.disabled = false;
-        historyContainer.style.display = 'none';
-        historyList.innerHTML = '';
-        restartBtn.style.display = 'none';
-        numInput.focus();
-      }
-
-      function renderHistory() {
-        historyList.innerHTML = history.map((item, index) => {
-          let resultClass = '';
-          if (item.result === '偏高') resultClass = 'high';
-          else if (item.result === '偏低') resultClass = 'low';
-          return `<div class="history-item">
-            <span class="round">第${index + 1}次</span>
-            <span class="num">${item.num}</span>
-            <span class="result ${resultClass}">${item.result}</span>
-          </div>`;
-        }).join('');
-        historyContainer.style.display = 'block';
-      }
-
-      function handleGuess() {
-        if (gameOver) return;
-        const rawVal = numInput.value.trim();
-        const numStr = rawVal.replace(/[^0-9]/g, '');
-        if (!numStr) { alert('请输入数字'); return; }
-        const guess = parseInt(numStr, 10);
-        if (guess < 1 || guess > 100) { alert('请输入1~100的数字'); return; }
-
-        chances--;
-        let hintText = '', hintType = '', result = '';
-
-        if (guess === target) {
-          hintText = '🎯 锁定目标！本次训练完成';
-          hintType = 'correct';
-          result = '正确';
-          gameOver = true;
- 
+<div class="box">
+<div class="title">🧠 数字记忆训练器</div>
+<div class="sub">锻炼你的数字直觉与逻辑推理</div>
+<div class="hint" id="hintBox">输入数字开始训练</div>
+<div class="chances" id="chances">剩余尝试次数：7</div>
+<div class="input-area">
+<input type="text" inputmode="numeric" class="num-input" id="numInput" placeholder="输入数字" maxlength="3" autofocus>
+<button class="guess-btn" id="guessBtn">确认</button>
+</div>
+<div class="history" id="historyContainer"><div class="history-title">训练记录</div><div class="history-list" id="historyList"></div></div>
+<button class="restart-btn" id="restartBtn">开始新训练</button>
+</div>
+<script>
+let t,c=7,h=[],o=!1;
+const b=document.getElementById('hintBox'),e=document.getElementById('chances'),
+i=document.getElementById('numInput'),g=document.getElementById('guessBtn'),
+n=document.getElementById('historyContainer'),l=document.getElementById('historyList'),
+r=document.getElementById('restartBtn');
+function s(){t=Math.floor(Math.random()*100)+1;c=7;h=[];o=!1;b.textContent='输入数字开始训练';b.className='hint';e.textContent='剩余尝试次数：7';i.value='';i.disabled=!1;g.disabled=!1;n.style.display='none';l.innerHTML='';r.style.display='none';i.focus()}
+function d(){l.innerHTML=h.map((x,j)=>{let k='';if(x.result==='偏高')k='high';else if(x.result==='偏低')k='low';return'<div class="history-item"><span class="round">第'+(j+1)+'次</span><span class="num">'+x.num+'</span><span class="result '+k+'">'+x.result+'</span></div>'}).join('');n.style.display='block'}
+function u(){if(o)return;const v=i.value.trim().replace(/[^0-9]/g,'');if(!v){alert('请输入数字');return}const p=parseInt(v,10);if(p<1||p>100){alert('请输入1~100的数字');return}c--;let x='',y='',z='';if(p===t){x='🎯 锁定目标！本次训练完成';y='correct';z='正确';o=!0}else if(c===0){x='📊 训练结束，目标数字为 '+t;y='high';z=p>t?'偏高':'偏低';o=!0}else if(p>t){x='🔽 偏高，尝试更小的数字';y='high';z='偏高'}else{x='🔼 偏低，尝试更大的数字';y='low';z='偏低'}h.push({num:p,result:z});d();b.textContent=x;b.className='hint '+y;e.textContent='剩余尝试次数：'+c;i.value='';if(o){i.disabled=!0;g.disabled=!0;r.style.display='block'}else i.focus()}
+g.addEventListener('click',u);i.addEventListener('keypress',e=>{if(e.key==='Enter')u()});r.addEventListener('click',s);s();
+</script>
+</body>
+</html>
